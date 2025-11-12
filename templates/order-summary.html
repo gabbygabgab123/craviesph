@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CraviesPH - Order Summary</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="{{ url_for('static', filename='images/CRAVIESLOGO.jpg') }}"
+            alt="CraviesPH Logo"
+          />
+          CraviesPH
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('products') }}">Products</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+          <button
+            id="navOrderBtn"
+            class="btn-order-nav"
+            style="display: none"
+            onclick="window.location.href='{{ url_for('order') }}'"
+          >
+            Order Now
+          </button>
+
+          <div class="user-dropdown" id="userDropdown">
+            <button id="userButton" class="btn-login">Log In</button>
+            <div class="dropdown-content" id="dropdownMenu">
+              <a href="{{ url_for('view_order') }}" id="viewOrderLink"
+                >View Order</a
+              >
+              <a href="#" id="logoutBtn" style="color: red">Log out</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="summary-page">
+      <a href="{{ url_for('order') }}" class="back-btn">← Back to Order</a>
+      <h1 class="summary-title">Order Summary</h1>
+
+      <div class="summary-container">
+        <section class="shipping-info">
+          <h2>Shipping Information</h2>
+          <form class="shipping-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name*</label>
+                <input
+                  type="text"
+                  name="full_name"
+                  value="{{ user_name }}"
+                  placeholder="Juan Dela Cruz"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone Number*</label>
+                <input
+                  type="text"
+                  name="phone"
+                  value="{{ user_phone }}"
+                  placeholder="+63 912 345 6780"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Email Address (Optional)</label>
+              <input
+                type="email"
+                name="email"
+                value="{{ user_email }}"
+                placeholder="juan@gmail.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Street Address*</label>
+              <input
+                type="text"
+                name="address"
+                placeholder="123 Main Street, Barangay Sample"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Province*</label>
+                <select id="province" required>
+                  <option value="">Select Province</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>City/Municipality*</label>
+                <select id="city" required>
+                  <option value="">Select City/Municipality</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Barangay*</label>
+                <select id="barangay" required>
+                  <option value="">Select Barangay</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>ZIP Code*</label>
+                <input type="text" name="zip" placeholder="1000" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Notes (Optional)</label>
+              <input
+                type="text"
+                placeholder="Any special instruction for delivery…"
+              />
+            </div>
+          </form>
+        </section>
+
+        <aside class="order-details">
+          <h2>Order Details</h2>
+          <div class="order-list"></div>
+
+          <div class="order-summary">
+            <p>Subtotal: <span id="summarySubtotal">₱0.00</span></p>
+            <p>Shipping: <span id="summaryShipping">₱30.00</span></p>
+            <hr />
+            <h3>Total: <span id="summaryTotal">₱0.00</span></h3>
+            <button class="confirm-order">Confirm Order</button>
+            <p class="order-summary-note">
+              By confirming your order, you agree to our terms and conditions.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="payment-method">
+        <h2>Payment Method</h2>
+
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="payment" value="gcash" required />
+            <img
+              src="{{ url_for('static', filename='images/Gcash.png') }}"
+              alt="GCash"
+              class="payment-logo"
+            />
+            <div>
+              <h4>GCash</h4>
+              <p>Pay via GCash e-Wallet</p>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="maya" />
+            <img
+              src="{{ url_for('static', filename='images/Maya.png') }}"
+              alt="Maya"
+              class="payment-logo"
+            />
+            <div>
+              <h4>Maya</h4>
+              <p>Pay via Maya e-Wallet</p>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="cod" />
+            <img
+              src="{{ url_for('static', filename='images/cod-icon.png') }}"
+              alt="COD"
+              class="payment-logo"
+            />
+            <div>
+              <h4>Cash on Delivery (COD)</h4>
+              <p>Pay when you receive your order</p>
+            </div>
+          </label>
+        </div>
+
+        <p class="note">
+          Note: You will be redirected to complete your payment after confirming
+          your order.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      <p>© All rights reserved. CraviesPH 2025</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const provinceSelect = document.getElementById("province");
+        const citySelect = document.getElementById("city");
+        const barangaySelect = document.getElementById("barangay");
+        let placesData = {};
+
+        fetch("{{ url_for('static', filename='data/ph_places.json') }}")
+          .then((res) => res.json())
+          .then((data) => {
+            placesData = data;
+            populateProvinces();
+          })
+          .catch((err) => console.error("Error loading ph_places.json:", err));
+
+        function populateProvinces() {
+          provinceSelect.innerHTML =
+            '<option value="">Select Province</option>';
+          Object.keys(placesData)
+            .sort()
+            .forEach((province) => {
+              const option = document.createElement("option");
+              option.value = province;
+              option.textContent = province;
+              provinceSelect.appendChild(option);
+            });
+        }
+
+        provinceSelect.addEventListener("change", () => {
+          const selectedProvince = provinceSelect.value;
+          citySelect.innerHTML =
+            '<option value="">Select City/Municipality</option>';
+          barangaySelect.innerHTML =
+            '<option value="">Select Barangay</option>';
+
+          if (selectedProvince && placesData[selectedProvince]) {
+            Object.keys(placesData[selectedProvince])
+              .sort()
+              .forEach((city) => {
+                const option = document.createElement("option");
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+              });
+          }
+        });
+
+        citySelect.addEventListener("change", () => {
+          const selectedProvince = provinceSelect.value;
+          const selectedCity = citySelect.value;
+          barangaySelect.innerHTML =
+            '<option value="">Select Barangay</option>';
+
+          if (
+            selectedProvince &&
+            selectedCity &&
+            placesData[selectedProvince][selectedCity]
+          ) {
+            placesData[selectedProvince][selectedCity].forEach((barangay) => {
+              const option = document.createElement("option");
+              option.value = barangay;
+              option.textContent = barangay;
+              barangaySelect.appendChild(option);
+            });
+          }
+        });
+      });
+    </script>
+
+    <script
+      src="{{ url_for('static', filename='order-summary.js') }}"
+      defer
+    ></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='logout.js') }}"></script>
+  </body>
+</html>

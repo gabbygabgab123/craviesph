@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Orders | CraviesPH</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='admin-style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      #statusModal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 300px;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        text-align: center;
+      }
+
+      .status {
+        margin: 10px 0;
+      }
+
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 160px;
+        z-index: 1;
+        border: 1px solid #ddd;
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #ddd;
+      }
+
+      .selected-row {
+        background-color: #cce5ff;
+      }
+
+      #changeStatusBtn:disabled {
+        background-color: #d6d6d6;
+        cursor: not-allowed;
+      }
+
+      .selected-column {
+        background-color: #d0e7f2;
+        font-weight: bold;
+      }
+
+      td:nth-child(6) {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div>
+        <a href="{{ url_for('admin_panel') }}" class="dashboard-link">
+          <h2>Admin<br />Dashboard</h2>
+        </a>
+
+        <div class="menu">
+          <a href="{{ url_for('admin_useraccount') }}">USER ACCOUNT</a>
+          <a href="{{ url_for('admin_sales') }}">SALES</a>
+          <a href="{{ url_for('admin_order') }}" class="active">ORDERS</a>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">LOGOUT</button>
+    </div>
+
+    <div class="main">
+      <h1>Orders</h1>
+      <div class="orders-container card">
+        <div class="change-status" id="changeStatusBtn" disabled>
+          <i class="fa fa-edit"></i> CHANGE STATUS
+        </div>
+
+        <div class="controls">
+          <input
+            type="date"
+            id="date-picker"
+            name="date"
+            onchange="filterByDate()"
+          />
+          <div class="dropdown">
+            <button class="dropbtn">Status ▼</button>
+            <div class="dropdown-content">
+              <a href="#" onclick="filterByStatus('Pending')">Pending</a>
+              <a href="#" onclick="filterByStatus('Out of Delivered')"
+                >Out of Delivered</a
+              >
+            </div>
+          </div>
+
+          <form id="search-form" class="search-form">
+            <div class="search-box">
+              <input
+                type="text"
+                name="search"
+                id="search-input"
+                placeholder="Search..."
+              />
+              <i class="fa fa-search"></i>
+            </div>
+          </form>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ORDER ID</th>
+              <th>EMAIL</th>
+              <th>ORDER PRODUCTS</th>
+              <th>PAYMENT METHOD</th>
+              <th>TOTAL PRICE</th>
+              <th>ORDER STATUS</th>
+              <th>ORDER DATE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr class="order-row" data-id="{{ order.id }}">
+              <td>{{ order.id }}</td>
+              <td>{{ order.email }}</td>
+              <td>{{ order.products }}</td>
+              <td>{{ order.payment_method }}</td>
+              <td>₱{{ order.total }}</td>
+              <td>
+                <span class="status {{ order.status | lower }}"
+                  >>{{ order.status }}</span
+                >
+              </td>
+              <td>{{ order.order_date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="statusModal">
+      <div class="modal-content">
+        <span id="closeModal" style="cursor: pointer; float: right">X</span>
+        <h3>Change Order Status</h3>
+        <div id="orderDetails"></div>
+        <div class="status">
+          <label for="status">Status:</label>
+          <select id="status">
+            <option value="Pending">Pending</option>
+            <option value="Out of Delivered">Out of Delivered</option>
+          </select>
+        </div>
+        <button id="updateStatusBtn">Update</button>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        let selectedOrder = null;
+
+        $("#changeStatusBtn").click(function () {
+          if (selectedOrder) {
+            const orderDetails = `
+        <p><strong>Order ID:</strong> ${selectedOrder.id}</p>
+        <p><strong>Email:</strong> ${selectedOrder.email}</p>
+        <p><strong>Payment Method:</strong> ${selectedOrder.paymentMethod}</p>
+        <p><strong>Status:</strong> ${selectedOrder.status}</p>
+      `;
+            $("#orderDetails").html(orderDetails);
+            $("#statusModal").show();
+          }
+        });
+
+        $(".order-row").click(function () {
+          $(".order-row").removeClass("selected-row");
+          $("td:nth-child(6)").removeClass("selected-column");
+
+          selectedOrder = {
+            id: $(this).data("id"),
+            email: $(this).find("td:nth-child(2)").text(),
+            paymentMethod: $(this).find("td:nth-child(4)").text(),
+            status: $(this).find("td:nth-child(6)").text().trim(),
+          };
+
+          $(this).addClass("selected-row");
+          $(this).find("td:nth-child(6)").addClass("selected-column");
+          $("#changeStatusBtn").prop("disabled", false);
+        });
+
+        $("#closeModal").click(function () {
+          $("#statusModal").hide();
+        });
+
+        $("#updateStatusBtn").click(function () {
+          const newStatus = $("#status").val();
+          $.ajax({
+            url: "/update-order-status",
+            method: "POST",
+            data: {
+              order_id: selectedOrder.id,
+              status: newStatus,
+            },
+            success: function (response) {
+              if (response.success) {
+                alert("Status updated to " + newStatus);
+                $("#statusModal").hide();
+                location.reload();
+              } else {
+                alert("Failed to update status. Try again!");
+              }
+            },
+            error: function () {
+              alert("Error occurred while updating status.");
+            },
+          });
+        });
+      });
+
+      function filterByDate() {
+        const selectedDate = document.getElementById("date-picker").value;
+        window.location.href = "/admin-order?value=" + selectedDate;
+      }
+
+      function filterByStatus(status) {
+        const selectedDate = document.getElementById("date-picker").value;
+        window.location.href =
+          "/admin-order?value=" + selectedDate + "&status=" + status;
+      }
+    </script>
+    <script src="{{ url_for('static', filename='logout.js') }}"></script>
+  </body>
+</html>
+
+<style>
+  .dashboard-link h2 {
+    font-size: 22px;
+    text-align: center;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+    letter-spacing: 1px;
+  }
+</style>

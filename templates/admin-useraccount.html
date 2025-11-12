@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - User Account</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='admin-style.css') }}"
+    />
+
+    <script
+      src="https://kit.fontawesome.com/2b1f4c1f6f.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+<div class="sidebar">
+  <div>
+    <a href="{{ url_for('admin_panel') }}" class="dashboard-link">
+      <h2>Admin<br />Dashboard</h2>
+    </a>
+
+    <div class="menu">
+      <a href="{{ url_for('admin_useraccount') }}">USER ACCOUNT</a>
+      <a href="{{ url_for('admin_sales') }}">SALES</a>
+      <a href="{{ url_for('admin_order') }}" class="active">ORDERS</a>
+    </div>
+  </div>
+  <button class="logout-btn" id="logoutBtn">LOGOUT</button>
+</div>
+
+    <div class="main">
+      <h1>USER ACCOUNT</h1>
+
+      <div class="card">
+        <div class="controls">
+          <div class="buttons">
+            <button class="btn"><i class="fas fa-plus-circle"></i> ADD</button>
+            <button class="btn"><i class="fas fa-edit"></i> EDIT</button>
+          </div>
+
+          <div class="search-controls">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search..." />
+              <i class="fas fa-search"></i>
+            </div>
+
+            <div class="role-filters">
+              <button class="filter-btn active" data-role="user">User</button>
+              <button class="filter-btn" data-role="admin">Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>NAME</th>
+              <th>EMAIL</th>
+              <th>PASSWORD</th>
+              <th>ROLES</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% if users and users|length > 0 %} {% for user in users %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.password }}</td>
+              <td>{{ user.role }}</td>
+            </tr>
+            {% endfor %} {% else %}
+              <td colspan="5" style="padding: 30px; color: #888">
+                (No users yet)
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='logout.js') }}"></script>
+
+    <div id="addUserModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="modal-close" id="closeAddModal">X</span>
+        <h2>Add New User</h2>
+        <form id="addUserForm">
+          <label for="addName">Name</label>
+          <input
+            type="text"
+            id="addName"
+            placeholder="Enter full name"
+            required
+          />
+
+          <label for="addEmail">Email</label>
+          <input
+            type="email"
+            id="addEmail"
+            placeholder="Enter email"
+            required
+          />
+
+          <label for="addPassword">Password</label>
+          <input
+            type="password"
+            id="addPassword"
+            placeholder="Enter password"
+            required
+          />
+
+          <label for="addRole">Role</label>
+          <select id="addRole">
+            <option value="user" selected>User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <div class="modal-buttons">
+            <button type="submit" class="btn btn-save">Save</button>
+            <button type="button" class="btn btn-cancel" id="cancelAddUser">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="editUserModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="modal-close" id="closeEditModal">X</span>
+        <h2>Edit User</h2>
+        <form id="editUserForm">
+          <input type="hidden" id="editId" />
+
+          <label for="editName">Name</label>
+          <input type="text" id="editName" required />
+
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required />
+
+          <label for="editPassword"
+            >Password (leave blank to keep current)</label
+          >
+          <input type="password" id="editPassword" placeholder="••••••••" />
+
+          <label for="editRole">Role</label>
+          <select id="editRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <div class="modal-buttons">
+            <button type="submit" class="btn btn-save">Save Changes</button>
+            <button type="button" class="btn btn-cancel" id="cancelEditUser">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const addBtn = document.querySelector(".buttons .btn:first-child");
+      const addUserModal = document.getElementById("addUserModal");
+      const cancelAddUser = document.getElementById("cancelAddUser");
+      const addUserForm = document.getElementById("addUserForm");
+
+      addBtn.addEventListener("click", () => {
+        addUserModal.style.display = "flex";
+      });
+
+      cancelAddUser.addEventListener("click", () => {
+        addUserModal.style.display = "none";
+        addUserForm.reset();
+      });
+
+      addUserForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newUser = {
+          name: document.getElementById("addName").value,
+          email: document.getElementById("addEmail").value,
+          password: document.getElementById("addPassword").value,
+          role: document.getElementById("addRole").value,
+        };
+
+        try {
+          const res = await fetch("/api/add_user", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newUser),
+          });
+          const data = await res.json();
+
+          if (res.ok) {
+            alert("✅ User added successfully!");
+            addUserModal.style.display = "none";
+            location.reload();
+          } else {
+            alert("❌ Failed to add user: " + data.error);
+          }
+        } catch (err) {
+          console.error(err);
+          alert("❌ Server error. Please try again.");
+        }
+      });
+    </script>
+
+    <script>
+      const editBtn = document.querySelector(".buttons .btn:nth-child(2)");
+      const editUserModal = document.getElementById("editUserModal");
+      const cancelEditUser = document.getElementById("cancelEditUser");
+      const editUserForm = document.getElementById("editUserForm");
+      let editMode = false;
+
+      editBtn.addEventListener("click", () => {
+        editMode = !editMode;
+
+        if (editMode) {
+          alert("🟡 Edit Mode: Click a user row to edit.");
+          editBtn.style.backgroundColor = "#ffb703";
+          editBtn.style.color = "#000";
+        } else {
+          alert("Edit mode cancelled.");
+          editBtn.style.backgroundColor = "";
+          editBtn.style.color = "";
+        }
+      });
+
+      document.querySelector("tbody").addEventListener("click", (e) => {
+        if (!editMode) return;
+        const row = e.target.closest("tr");
+        if (!row || row.querySelector("td[colspan]")) return;
+
+        const id = row.cells[0].textContent.trim();
+        const name = row.cells[1].textContent.trim();
+        const email = row.cells[2].textContent.trim();
+        const role = row.cells[4]?.textContent.trim() || "user";
+
+        document.getElementById("editId").value = id;
+        document.getElementById("editName").value = name;
+        document.getElementById("editEmail").value = email;
+        document.getElementById("editPassword").value = "";
+        document.getElementById("editRole").value = role;
+
+        editUserModal.style.display = "flex";
+        document.getElementById("editName").focus();
+
+        editMode = false;
+        editBtn.style.backgroundColor = "";
+        editBtn.style.color = "";
+      });
+
+      cancelEditUser.addEventListener("click", () => {
+        editUserModal.style.display = "none";
+        editUserForm.reset();
+      });
+
+      editUserForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const updatedUser = {
+          id: document.getElementById("editId").value,
+          name: document.getElementById("editName").value,
+          email: document.getElementById("editEmail").value,
+          password: document.getElementById("editPassword").value,
+          role: document.getElementById("editRole").value,
+        };
+
+        try {
+          const res = await fetch("/api/update_user", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedUser),
+          });
+
+          const data = await res.json();
+          if (res.ok) {
+            alert("✅ User updated successfully!");
+            editUserModal.style.display = "none";
+            location.reload();
+          } else {
+            alert("❌ Failed to update user: " + data.error);
+          }
+        } catch (err) {
+          console.error("❌ Update error:", err);
+          alert("❌ Server error. Please try again.");
+        }
+      });
+    </script>
+
+    <script>
+      const searchInput = document.querySelector(".search-box input");
+      searchInput.addEventListener("keyup", async () => {
+        const q = searchInput.value.trim();
+        const tbody = document.querySelector("tbody");
+
+        if (q === "") {
+          location.reload();
+          return;
+        }
+
+        try {
+          const res = await fetch(
+            `/api/search_user?q=${encodeURIComponent(q)}`
+          );
+          const users = await res.json();
+
+          tbody.innerHTML = "";
+
+          if (users.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="padding: 30px; color: #888">(No matching users)</td></tr>`;
+          } else {
+            users.forEach((user) => {
+              tbody.innerHTML += `
+                <tr>
+                  <td>${user.id}</td>
+                  <td>${user.name}</td>
+                  <td>${user.email}</td>
+                  <td>${user.password}</td>
+                </tr>`;
+            });
+          }
+        } catch (err) {
+          console.error(err);
+          alert("❌ Error fetching search results");
+        }
+      });
+    </script>
+    <script>
+      const closeAddModal = document.getElementById("closeAddModal");
+      const closeEditModal = document.getElementById("closeEditModal");
+      const addUserModal2 = document.getElementById("addUserModal");
+      const editUserModal2 = document.getElementById("editUserModal");
+
+      if (closeAddModal) {
+        closeAddModal.addEventListener("click", () => {
+          addUserModal2.style.display = "none";
+        });
+      }
+
+      if (closeEditModal) {
+        closeEditModal.addEventListener("click", () => {
+          editUserModal2.style.display = "none";
+        });
+      }
+
+      window.addEventListener("click", (e) => {
+        if (e.target === addUserModal2) addUserModal2.style.display = "none";
+        if (e.target === editUserModal2) editUserModal2.style.display = "none";
+      });
+    </script>
+    <script>
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("user");
+        window.location.href = "/";
+      });
+    </script>
+    <script>
+      const userTitle = document.querySelector(".main h1");
+      const userBtn = document.querySelector(".filter-btn[data-role='user']");
+      const adminBtn = document.querySelector(".filter-btn[data-role='admin']");
+
+      userBtn.addEventListener("click", () => {
+        userTitle.textContent = "USER ACCOUNT";
+        userBtn.classList.add("active");
+        adminBtn.classList.remove("active");
+      });
+
+      adminBtn.addEventListener("click", () => {
+        userTitle.textContent = "ADMIN ACCOUNT";
+        adminBtn.classList.add("active");
+        userBtn.classList.remove("active");
+      });
+    </script>
+<style> 
+  .main-content {
+    margin-left: 240px;
+    padding: 40px;
+    padding-top: 80px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .dashboard-link h2 {
+    font-size: 22px;
+    text-align: center;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+    letter-spacing: 1px;
+  }
+
+  .menu a {
+    color: white;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    text-align: center;
+  }
+</style>
+    <script src="{{ url_for('static', filename='admin-panel.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,1784 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Kanit", sans-serif;
+  background-color: #e6f0ff;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #004aad;
+  padding: 15px 60px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: white;
+  font-family: "Lilita One", sans-serif;
+  letter-spacing: 1px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-family: "Lilita One", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  background-color: #ffffff;
+  color: #004aad;
+  padding: 6px 14px;
+  border-radius: 5px;
+}
+
+.nav-buttons button {
+  margin-left: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: "Lilita One", sans-serif;
+}
+
+.btn-order-nav {
+  background-color: white;
+  color: #004aad;
+}
+
+.btn-login {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  transition: 0.3s ease;
+}
+
+.btn-login:hover {
+  background-color: white;
+  color: #004aad;
+}
+
+.main-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 60px 40px;
+  flex-wrap: wrap;
+}
+
+.main-text {
+  max-width: 400px;
+}
+
+.main-text h1 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  font-size: 5rem;
+}
+
+.main-text p {
+  margin: 10px 0 20px;
+  font-size: 1.5rem;
+}
+
+.btn-order-body {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-weight: 600;
+  border-radius: 8px;
+  font-family: "Lilita One", sans-serif;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-order-body:hover {
+  background-color: #003b8a;
+}
+
+.main-image img {
+  width: 700px;
+  border-radius: 10px;
+  border: 5px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.featured {
+  text-align: center;
+  margin-top: 300px;
+}
+
+.featured h2 {
+  color: #004aad;
+  font-weight: 700;
+}
+
+.featured p {
+  color: #333;
+  margin-top: 5px;
+}
+
+.about {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about h2 {
+  color: #004aad;
+  font-weight: 700;
+  font-size: 2rem;
+  font-family: "Lilita One", sans-serif;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #333;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  margin-top: 300px;
+}
+
+.feature {
+  width: 200px;
+  text-align: center;
+}
+
+.feature img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 10px;
+}
+
+.feature h3 {
+  color: #004aad;
+  font-weight: 700;
+}
+
+.section-products {
+  background-color: #e6f0ff;
+  text-align: center;
+  padding: 80px 40px;
+}
+
+.section-title {
+  color: #004aad;
+  font-size: 5rem;
+  font-family: "Lilita One", sans-serif;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.section-subtitle {
+  color: #5e6b7b;
+  font-family: "Kanit", sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 50px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 35px;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-top: 100px;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 3px solid #004aad22;
+}
+
+.product-card h3 {
+  color: #004aad;
+  font-size: 1.3rem;
+  font-family: "Lilita One", sans-serif;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  color: #5e6b7b;
+  font-family: "Kanit", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+footer {
+  background-color: #004aad;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  margin-top: auto;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  font-family: "Lilita One", sans-serif;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.contact-item img {
+  width: 30px;
+  height: 30px;
+}
+
+.contact-item p {
+  font-family: "Kanit", sans-serif;
+  font-size: 1rem;
+  color: #004aad;
+  margin: 0;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  display: flex;
+  width: 700px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  animation: popUp 0.3s ease;
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-left {
+  flex: 1;
+  background-color: #004aad;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-left img {
+  width: 80%;
+  border-radius: 10px;
+}
+
+.modal-right {
+  flex: 1;
+  padding: 30px;
+  text-align: left;
+  position: relative;
+}
+
+.modal-right h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  color: #004aad;
+  cursor: pointer;
+}
+
+.modal-right form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-right input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.btn-login-modal {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Lilita One", sans-serif;
+  margin-top: 10px;
+}
+
+.btn-login-modal:hover {
+  background-color: #003b8a;
+}
+
+.create-account {
+  font-size: 0.85rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.btn-send-otp {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: "Lilita One", sans-serif;
+  cursor: pointer;
+}
+.close-create {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  color: #004aad;
+  cursor: pointer;
+}
+
+.close-forgot {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  color: #004aad;
+  cursor: pointer;
+}
+
+.btn-send-otp:hover {
+  background-color: #003b8a;
+}
+#forgotModal .modal-right form {
+  gap: 12px;
+}
+
+.order-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 50px 60px;
+  gap: 40px;
+}
+
+.products-section {
+  flex: 2;
+}
+
+.products-section h1 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0 30px;
+}
+
+.tabs .tab {
+  background: #cfdcff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: "Lilita One", sans-serif;
+  cursor: pointer;
+}
+
+.tabs .tab.active {
+  background: #004aad;
+  color: white;
+}
+
+.order-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.product-card h3 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin: 10px 0 5px;
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.add-btn {
+  background: #004aad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: "Lilita One", sans-serif;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #003b8a;
+}
+
+.order-bill {
+  flex: 1.2;
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.order-bill h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+}
+
+.order-box {
+  background: #eaf1ff;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+  min-height: 150px;
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.empty-message {
+  color: #4a6db5;
+  font-family: "Kanit", sans-serif;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.bill-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.bill-row img {
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.bill-info h4 {
+  color: #004aad;
+  margin: 0;
+  font-family: "Lilita One", sans-serif;
+  font-size: 1rem;
+}
+
+.bill-info p {
+  margin: 2px 0 0;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.quantity button {
+  border: none;
+  background: #004aad;
+  color: white;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 25px;
+  height: 25px;
+  font-weight: bold;
+}
+
+.quantity .delete {
+  background: #ff4444;
+}
+
+.bill-summary {
+  margin-top: 25px;
+  line-height: 1.5;
+}
+
+.bill-summary h3 {
+  color: #004aad;
+  text-align: right;
+}
+
+.bill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bill-header h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin: 0;
+}
+
+.bill-header .date {
+  font-family: "Kanit", sans-serif;
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+  text-align: right;
+}
+
+.place-order {
+  background: #ff4444;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  font-family: "Lilita One", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.place-order:hover {
+  background: #e00000;
+}
+.payment-method {
+  margin-top: 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  width: 500px;
+}
+
+.payment-method h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f2f5ff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.payment-option:hover {
+  background: #e6edff;
+  transform: translateY(-2px);
+}
+
+.payment-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.payment-option h4 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin: 0;
+}
+
+.payment-option p {
+  font-size: 0.9rem;
+  color: #444;
+  margin: 0;
+}
+
+.payment-method .note {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 10px;
+  text-align: center;
+}
+.summary-page {
+  padding: 40px 60px;
+  background: #e6f0ff;
+}
+
+.summary-title {
+  color: #004aad;
+  font-family: "Lilita One", sans-serif;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #004aad;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.summary-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.shipping-info {
+  flex: 1.6;
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.shipping-info h2,
+.order-details h2,
+.payment-method h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.shipping-form .form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.shipping-form .form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shipping-form label {
+  font-weight: 600;
+  color: #004aad;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.shipping-form input {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 0.95rem;
+}
+
+.order-details {
+  flex: 0.8;
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.order-details h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.order-item img {
+  width: 55px;
+  height: 55px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.order-item h4 {
+  color: #004aad;
+  margin: 0;
+  font-family: "Lilita One", sans-serif;
+  font-size: 1rem;
+}
+
+.order-item p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.order-summary {
+  margin-top: 20px;
+  text-align: right;
+  border-top: 2px solid #ccc;
+  padding-top: 10px;
+}
+
+.order-summary hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 10px 0;
+}
+
+.order-summary p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  font-family: "Kanit", sans-serif;
+  color: #004aad;
+}
+
+.order-summary h3 {
+  color: #004aad;
+  font-size: 1.2rem;
+  font-family: "Lilita One", sans-serif;
+  margin-top: 10px;
+}
+
+.confirm-order {
+  background: #004aad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  width: 100%;
+  margin-top: 15px;
+  font-family: "Lilita One", sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.confirm-order:hover {
+  background: #003a8a;
+}
+
+.order-summary-note {
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 8px;
+  color: #888;
+}
+
+.payment-method {
+  margin-top: 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  max-width: 550px;
+}
+
+.payment-method h2 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f2f5ff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.payment-option:hover {
+  background-color: #e6edff;
+  border-color: #004aad;
+  transform: translateY(-2px);
+}
+
+.payment-option input[type="radio"] {
+  accent-color: #004aad;
+  transform: scale(1.3);
+}
+
+.payment-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.payment-option h4 {
+  margin: 0;
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  font-size: 1.1rem;
+}
+
+.payment-option p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.payment-method .note {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 12px;
+  text-align: center;
+  font-style: italic;
+}
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  right: 0;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown-content a {
+  color: #004aad;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: block;
+  font-family: "Kanit", sans-serif;
+  font-size: 0.95rem;
+}
+
+.dropdown-content a:hover {
+  background-color: #e6f0ff;
+}
+
+.user-dropdown.active .dropdown-content {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#userButton {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: "Lilita One", sans-serif;
+  transition: 0.3s;
+}
+
+#userButton:hover {
+  background-color: white;
+  color: #004aad;
+}
+
+.success-popup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f8fbff;
+  font-family: "Kanit", sans-serif;
+}
+
+.success-box {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 50px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  max-width: 450px;
+  width: 90%;
+}
+
+.checkmark {
+  font-size: 3rem;
+  color: #00c853;
+  margin-bottom: 15px;
+}
+
+.success-box h2 {
+  color: #004aad;
+  font-family: "Lilita One", sans-serif;
+  margin-bottom: 10px;
+}
+
+.success-box p {
+  color: #444;
+  margin: 5px 0;
+}
+
+.order-info {
+  background: #e9f1ff;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 15px 0;
+  text-align: left;
+}
+
+.order-info p {
+  margin: 5px 0;
+  color: #004aad;
+  font-weight: 600;
+}
+
+.redirect-msg {
+  color: #777;
+  font-size: 0.9rem;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.loading-container {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner {
+  border: 4px solid #dbe6ff;
+  border-top: 4px solid #004aad;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.redirect-msg {
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-content a:hover {
+  background-color: #f3f4f6;
+}
+
+.dropdown-content.show {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+.view-order-page {
+  padding: 40px 80px;
+  font-family: "Kanit", sans-serif;
+  background-color: #f0f5ff;
+  min-height: 100vh;
+}
+
+.order-header h1 {
+  font-family: "Lilita One", cursive;
+  color: #004aad;
+  font-size: 2rem;
+}
+
+.order-tabs {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.order-tabs .tab {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-tabs .active {
+  background-color: #004aad;
+  color: white;
+}
+
+.order-tabs .inactive {
+  background-color: white;
+  border: 1px solid #004aad;
+  color: #004aad;
+}
+
+.progress-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0;
+  background: white;
+  border-radius: 10px;
+  padding: 20px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.progress-step {
+  text-align: center;
+  flex: 1;
+}
+
+.progress-step .circle {
+  font-size: 30px;
+}
+
+.order-details-section {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.order-details-card,
+.shipping-info-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 25px;
+  flex: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.order-item img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main,
+.view-order-page,
+.summary-page,
+.order-page {
+  flex: 1 0 auto;
+}
+
+footer {
+  background-color: #004aad;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  margin-top: auto;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  font-family: "Lilita One", sans-serif;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  margin: 5px 0;
+}
+.order-history-list {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-history-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-history-card .order-info strong {
+  color: #004aad;
+  font-size: 1.1rem;
+}
+
+.order-history-card .order-info p {
+  margin: 3px 0;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.order-history-card .order-actions {
+  text-align: right;
+}
+
+.order-history-card .order-actions button {
+  margin-left: 10px;
+  background: #004aad;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Lilita One", sans-serif;
+}
+
+.order-history-card .order-actions button:hover {
+  background: #003b8a;
+}
+.order-history-list {
+  background: #f0f5ff;
+  padding: 20px 40px;
+  border-radius: 10px;
+}
+
+.order-history-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 15px 25px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.order-history-card .order-info strong {
+  color: #004aad;
+  font-family: "Lilita One", sans-serif;
+  font-size: 1.1rem;
+}
+
+.order-history-card .order-actions button {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: "Lilita One", sans-serif;
+}
+
+.order-history-card .order-actions button:hover {
+  background-color: #003b8a;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1.5px solid #ccc;
+  font-size: 0.95rem;
+  font-family: "Kanit", sans-serif;
+}
+
+.order-history-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.order-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.order-left img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.order-left h3 {
+  font-family: "Lilita One", sans-serif;
+  color: #004aad;
+  margin-bottom: 3px;
+}
+
+.order-left p {
+  font-size: 0.9rem;
+  margin: 2px 0;
+}
+
+.order-right {
+  text-align: right;
+}
+
+.order-right p {
+  color: #004aad;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.actions button {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: 5px;
+  cursor: pointer;
+  font-family: "Lilita One", sans-serif;
+  transition: 0.3s ease;
+}
+
+.actions button:hover {
+  background-color: #003b8a;
+}
+
+.view-order-page section {
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.3s ease;
+}
+
+.view-order-page section.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.order-history-list {
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.order-history-card {
+  transition: all 0.25s ease;
+}
+
+.order-history-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+.actions button {
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.actions button:hover {
+  transform: scale(1.05);
+}
+
+.search-bar:focus {
+  border-color: #004aad;
+  box-shadow: 0 0 4px rgba(0, 74, 173, 0.3);
+  outline: none;
+}
+
+.order-history-list p {
+  text-align: center;
+  color: #004aad;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 20px;
+}
+
+.logout-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #0046ad;
+  color: white;
+  font-family: "Kanit", sans-serif;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+.logout-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.summary-page {
+  background-color: #eef3ff;
+  padding: 2rem;
+  font-family: "Kanit", sans-serif;
+}
+
+.summary-title {
+  text-align: center;
+  color: #043673;
+  font-family: "Lilita One", cursive;
+  margin-bottom: 1.5rem;
+}
+
+.summary-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.shipping-info {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  flex: 1 1 550px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.shipping-info h2 {
+  text-align: center;
+  color: #043673;
+  font-family: "Lilita One", cursive;
+  margin-bottom: 1.5rem;
+}
+
+.shipping-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 700;
+  color: #043673;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid #b8c7e2;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #043673;
+  outline: none;
+}
+.order-details {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  flex: 0 1 350px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.order-details h2 {
+  text-align: center;
+  color: #043673;
+  font-family: "Lilita One", cursive;
+  margin-bottom: 1.5rem;
+}
+
+.order-summary p,
+.order-summary h3 {
+  font-weight: 600;
+  color: #333;
+}
+
+.order-summary-note {
+  font-size: 0.85rem;
+  color: #777;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.confirm-order {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #043673;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.confirm-order:hover {
+  background-color: #315ba0;
+}
+
+.payment-method {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.payment-method h2 {
+  text-align: center;
+  color: #043673;
+  font-family: "Lilita One", cursive;
+  margin-bottom: 1.5rem;
+}
+
+.payment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f7f8fd;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+  width: 300px;
+}
+
+.payment-option:hover {
+  border-color: #043673;
+}
+
+.payment-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .summary-container {
+    flex-direction: column;
+  }
+}
+.product-section {
+  text-align: center;
+  padding: 20px;
+}
+
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  width: 220px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.product-card .price {
+  font-weight: 600;
+  color: #333;
+}
+
+.add-btn {
+  background: #152fa0;
+  border: none;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  background: #3276c4;
+}
+.cancel-order-btn {
+  background-color: red;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.cancel-order-btn:hover {
+  background-color: darkred;
+}
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .main-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .main-image img {
+    width: 260px;
+  }
+
+  .features {
+    gap: 30px;
+  }
+
+  .section-products {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .product-grid {
+    gap: 25px;
+  }
+
+  .product-card {
+    padding: 18px;
+  }
+}

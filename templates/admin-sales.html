@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Sales</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='admin-style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div>
+        <a href="{{ url_for('admin_panel') }}" class="dashboard-link">
+          <h2>Admin<br />Dashboard</h2>
+        </a>
+
+        <div class="menu">
+          <a href="{{ url_for('admin_useraccount') }}">USER ACCOUNT</a>
+          <a href="{{ url_for('admin_sales') }}">SALES</a>
+          <a href="{{ url_for('admin_order') }}" class="active">ORDERS</a>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">LOGOUT</button>
+    </div>
+
+    <div class="main-content">
+      <h3>Sales</h3>
+      <div>
+        <input type="date" id="datePicker" />
+      </div>
+      <canvas id="salesChart" width="400" height="200"></canvas>
+      <div class="sales-summary">
+        <h4>Total Sales:</h4>
+        <ul id="salesList"></ul>
+        <h5 id="dailyTotal">Daily Total: P0</h5>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin-sales.js') }}"></script>
+    <script src="{{ url_for('static', filename='logout.js') }}"></script>
+  </body>
+</html>
+
+<style>
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  ul,
+  li,
+  input,
+  button {
+    font-family: "Lilita One", sans-serif;
+  }
+
+  .sidebar {
+    width: 220px;
+    background-color: #0833a2;
+    color: white;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+  }
+
+  .main-content {
+    margin-left: 240px;
+    padding: 40px;
+    padding-top: 80px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .dashboard-link h2 {
+    font-size: 22px;
+    text-align: center;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+    letter-spacing: 1px;
+  }
+
+  .menu a {
+    color: white;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  .main-content h3 {
+    font-size: 28px;
+    color: #0833a2;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .sales-summary h4,
+  .sales-summary h5 {
+    color: #0833a2;
+    font-size: 20px;
+  }
+
+  #salesList {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  #salesList li {
+    color: #333;
+    font-size: 18px;
+    padding: 5px 0;
+  }
+
+  .logout-btn {
+    background-color: rgb(223, 38, 38);
+    color: #0833a2;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .logout-btn:hover {
+    background-color: #dce5ff;
+  }
+</style>

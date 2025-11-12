@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - CraviesPH</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="{{ url_for('static', filename='images/CRAVIESLOGO.jpg') }}"
+            alt="CraviesPH Logo"
+          />
+          CraviesPH
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('products') }}">Products</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+          <button
+            id="navOrderBtn"
+            class="btn-order-nav"
+            style="display: none"
+            onclick="window.location.href='{{ url_for('order') }}'"
+          >
+            Order Now
+          </button>
+
+          <div class="user-dropdown" id="userDropdown">
+            <button id="userButton" class="btn-login">Log In</button>
+            <div class="dropdown-content" id="dropdownMenu">
+              <a href="{{ url_for('view_order') }}" id="viewOrderLink"
+                >View Order</a
+              >
+              <a href="#" id="logoutBtn" style="color: red">Log out</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main-section">
+      <div class="main-image">
+        <img
+          src="{{ url_for('static', filename='images/classiccookie.jpg') }}"
+          alt="Cookies"
+        />
+      </div>
+
+      <div class="main-text">
+        <h1>About Us</h1>
+        <p>
+          CraviesPH started with a passion for baking and sharing happiness
+          through cookies. Every treat is crafted with love and care, using only
+          the best ingredients to create unforgettable flavors.
+        </p>
+        <p>
+          Founded by young entrepreneurs who love sweets and creativity,
+          CraviesPH aims to make every bite a moment of comfort. From our
+          classic cookies to our modern twists, each flavor is designed to
+          satisfy every craving.
+        </p>
+        <p>
+          Our mission is simple — bring freshly baked joy to students, workers,
+          and cookie lovers everywhere, one box at a time.
+        </p>
+      </div>
+      <style>
+        .main-image img {
+          width: 600px;
+          border-radius: 10px;
+          border: 5px solid #ffffff;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .main-text {
+          max-width: 500px;
+          margin-right: 50px;
+        }
+
+        .main-text h1 {
+          font-family: "Lilita One", sans-serif;
+          color: #004aad;
+          font-size: 5rem;
+        }
+
+        .main-text p {
+          margin: 10px 0 20px;
+          font-size: 1.5rem;
+        }
+      </style>
+    </main>
+
+    <footer>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+      <p>© All rights reserved. CraviesPH 2025</p>
+    </footer>
+
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-left">
+          <img
+            src="{{ url_for('static', filename='images/CRAVIESLOGO.jpg') }}"
+            alt="Cravies Logo"
+          />
+        </div>
+
+        <div class="modal-right">
+          <span class="close-btn">&times;</span>
+          <h2>LOG IN</h2>
+          <form>
+            <label for="username">Email</label>
+            <input type="text" id="username" placeholder="Enter your email" />
+
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+            />
+
+            <div class="form-options">
+              <a href="#">Forgot Password?</a>
+              <label
+                ><input type="checkbox" id="showPassword" /> Show
+                Password</label
+              >
+            </div>
+
+            <button type="button" class="btn-login-modal">Log In</button>
+
+            <p class="create-account">
+              Don’t have an account?
+              <a href="#" id="openCreate">Create Account</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='logout.js') }}"></script>
+  </body>
+</html>
